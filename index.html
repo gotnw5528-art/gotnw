@@ -151,7 +151,7 @@
     <div id="staff-mode-switcher" class="hidden flex flex-wrap gap-1.5 bg-[#2D4739] p-1 rounded-lg text-xs md:text-sm">
       <button type="button" onclick="switchMode('storefront')" id="btn-storefront" class="px-3 py-1.5 rounded-md font-medium bg-amber-500 text-stone-900 transition">1. 品牌官網與認養前台</button>
       <button type="button" onclick="switchMode('mobile')" id="btn-mobile" class="px-3 py-1.5 rounded-md font-medium text-stone-200 hover:bg-white/10 transition">2. 手機田間拍照端</button>
-      <button type="button" onclick="switchMode('admin')" id="btn-admin" class="px-3 py-1.5 rounded-md font-medium text-stone-200 hover:bg-white/10 transition">3. 電腦後台＋批次影片</button>
+      <button type="button" onclick="switchMode('admin')" id="btn-admin" class="px-3 py-1.5 rounded-md font-medium text-stone-200 hover:bg-white/10 transition">3. 電腦後台＋新增影片</button>
       <button type="button" onclick="hideStaffControls()" class="px-2.5 py-1.5 rounded-md font-medium text-amber-200 hover:bg-white/10 transition" title="隱藏 2、3 端按鈕">隱藏</button>
     </div>
   </div>
@@ -185,7 +185,7 @@
         <div class="font-en text-2xl md:text-3xl text-amber-300 mb-1">Eco-Friendly Orchard &amp; Digital Growth Log</div>
         <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-4 max-w-2xl">在嘉義陽光與生物炭沃土中，<br/>認養一棵寫著你名字的果樹</h2>
         <p class="text-stone-200 text-base md:text-lg max-w-xl mb-8 leading-relaxed">
-          一對一專屬認養制。送出認養申請並與園主聯絡確認後，即可為你的果樹掛上專屬樹名，隨時查看田間最新生長日誌與友善種植紀錄影片！
+          一對一專屬認養制。送出認養申請並與園主聯絡確認後，即可為你的果樹掛上專屬樹名，並隨時查看田間最新生長日誌與 YouTube 紀錄影片！
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="#tree-list" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-3 rounded-lg shadow transition no-underline">立即挑選果樹編號</a>
@@ -223,8 +223,8 @@
           <h4 class="font-bold text-lg text-earth-dark mb-2">專屬命名與友善客製養護</h4>
           <ul class="space-y-2 text-sm text-stone-700 leading-relaxed pl-0 list-none">
             <li>• <strong>專屬樹名：</strong>審核通過後正式啟用專屬樹名，到期放棄則回歸原編號。</li>
-            <li>• <strong>友善耕作：</strong>施用稻殼炭、發酵鴨糞與 EM 菌，具燒根風險（如未發酵生糞）園主保有否決權。</li>
-            <li>• <strong>影音連結：</strong>田間作業影片同步關聯至果樹日誌，點選「影片」框框即可前往 YouTube 觀看。</li>
+            <li>• <strong>友善耕作：</strong>施用稻殼炭與發酵鴨糞等友善資材，具燒根風險（如未發酵生糞）園主保有否決權。</li>
+            <li>• <strong>田間影片：</strong>關聯至果樹的 YouTube 影片會出現在日誌框框下方，點擊即可前往觀看。</li>
           </ul>
         </div>
 
@@ -247,7 +247,7 @@
           <div>
             <div class="font-en text-2xl text-earth-mid font-bold">Orchard Directory &amp; Field Logs</div>
             <h3 class="text-2xl md:text-3xl font-bold text-earth-dark mb-1">園區果樹即時名錄</h3>
-            <p class="text-sm text-earth-mid">點擊「生長日誌」可檢視大圖與歷次照片切換對照</p>
+            <p class="text-sm text-earth-mid">點擊「生長日誌」可檢視大圖與歷次照片切換對照；日誌框下方有「影片」鈕可直接連至 YouTube</p>
           </div>
           <div class="flex flex-wrap gap-2 text-sm" id="species-filters">
             <button type="button" onclick="filterTrees('ALL')" id="filter-ALL" class="filter-btn px-3.5 py-1.5 rounded-full bg-earth-dark text-white font-medium transition cursor-pointer">全部果樹</button>
@@ -330,7 +330,7 @@
   </main>
 
   <!-- ========================================== -->
-  <!-- 模式 3：電腦後台數據儀表板 & 批次影片關聯    -->
+  <!-- 模式 3：電腦後台數據儀表板 & 新增影片關聯    -->
   <!-- ========================================== -->
   <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -406,41 +406,41 @@
         </div>
       </div>
 
-      <!-- 右側 1 欄：批次關聯 YouTube 影片至多株果樹 -->
+      <!-- 右側 1 欄：新增影片（輸入網址＋勾選多棵果樹） -->
       <div class="bg-white rounded-2xl border border-earth shadow-sm flex flex-col overflow-hidden">
-        <div class="p-4 bg-red-700 text-white flex items-center justify-between">
+        <div class="p-4 bg-earth-dark text-white flex items-center justify-between">
           <div>
-            <div class="font-en text-lg leading-none text-amber-200">Batch YouTube Link</div>
-            <span class="font-bold text-sm">🎬 批次關聯 YouTube 影片</span>
+            <div class="font-en text-lg leading-none text-amber-300">Add &amp; Link YouTube Video</div>
+            <span class="font-bold text-sm">新增影片（關聯多棵果樹）</span>
           </div>
-          <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded">免建新表</span>
+          <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">最新日誌加「影片」鈕</span>
         </div>
 
         <div class="p-4 space-y-3 text-xs flex-1">
           <div>
-            <label class="block font-bold text-earth-dark mb-1">1. 貼上 YouTube 影片網址（必填）</label>
-            <input type="text" id="yt-batch-url" placeholder="https://www.youtube.com/watch?v=... 或 youtu.be/..." class="w-full px-3 py-2 rounded-lg border border-earth bg-warm-cream text-xs" />
+            <label class="block font-bold text-earth-dark mb-1">1. 輸入 YouTube 影片網址（必填）</label>
+            <input type="text" id="yt-video-url" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." class="w-full px-3 py-2 rounded-lg border border-earth bg-warm-cream text-xs" />
           </div>
 
           <div>
-            <label class="block font-bold text-earth-dark mb-1">2. 影片紀錄說明（必填）</label>
-            <textarea id="yt-batch-text" rows="2" placeholder="例如：整頓土地與排水造景的日子（全區友善種植紀錄）" class="w-full px-3 py-2 rounded-lg border border-earth bg-warm-cream text-xs"></textarea>
+            <label class="block font-bold text-earth-dark mb-1">2. 影片備註 / 標題（選填）</label>
+            <input type="text" id="yt-video-note" placeholder="例如：整頓土地與排水造景的日子" class="w-full px-3 py-2 rounded-lg border border-earth bg-warm-cream text-xs" />
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="font-bold text-earth-dark">3. 勾選要關聯的果樹（已選 <span id="yt-selected-count" class="text-red-700">0</span> 棵）</label>
+              <label class="font-bold text-earth-dark">3. 點選相關果樹（已選 <span id="yt-selected-count" class="text-earth-dark underline">0</span> 棵）</label>
               <div class="space-x-1">
                 <button type="button" onclick="selectBatchTrees('ALL')" class="px-2 py-0.5 rounded bg-earth-light text-earth-dark font-bold hover:bg-earth-mid hover:text-white transition">全選</button>
                 <button type="button" onclick="selectBatchTrees('LEMON')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold hover:bg-amber-200 transition">全選檸檬</button>
                 <button type="button" onclick="selectBatchTrees('NONE')" class="px-2 py-0.5 rounded bg-stone-100 text-stone-600 hover:bg-stone-200 transition">清除</button>
               </div>
             </div>
-            <div id="yt-tree-checklist" class="max-h-48 overflow-y-auto p-2 rounded-xl border border-earth bg-warm-cream grid grid-cols-2 gap-1.5"></div>
+            <div id="yt-tree-checklist" class="max-h-52 overflow-y-auto p-2 rounded-xl border border-earth bg-warm-cream grid grid-cols-2 gap-1.5"></div>
           </div>
 
-          <button type="button" id="yt-batch-submit-btn" onclick="publishBatchYoutubeLog()" class="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow transition">
-            🎬 一鍵關聯至勾選果樹
+          <button type="button" id="yt-batch-submit-btn" onclick="addAndLinkYoutubeVideo()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shadow transition">
+            新增影片並更新至勾選果樹
           </button>
         </div>
       </div>
@@ -560,7 +560,7 @@
     </div>
   </div>
 
-  <!-- 彈窗 3：後台日誌管理 -->
+  <!-- 彈窗 3：後台日誌管理（刪除誤傳照片 / 影片紀錄） -->
   <div id="manage-logs-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 bg-earth-dark text-white flex justify-between items-center">
@@ -612,30 +612,41 @@
       return TREE_ASSET_FILES[species] || './果樹.png';
     }
 
-    function normalizeYoutubeUrl(rawUrl) {
-      if (!rawUrl || typeof rawUrl !== 'string') return '';
-      const trimmed = rawUrl.trim();
-      const patterns = [
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
-        /[?&]v=([A-Za-z0-9_-]{11})/
-      ];
-      for (const regex of patterns) {
-        const match = trimmed.match(regex);
-        if (match && match[1]) {
-          return `https://www.youtube.com/watch?v=${match[1]}`;
-        }
-      }
-      return '';
+    // 影片紀錄編碼格式：YT_VIDEO::<影片網址>::<備註文字>
+    const YT_PREFIX = 'YT_VIDEO::';
+
+    function encodeVideoLogUrl(rawUrl, note = '') {
+      const cleanUrl = String(rawUrl || '').trim();
+      const cleanNote = String(note || '').trim();
+      return `${YT_PREFIX}${cleanUrl}::${cleanNote}`;
     }
 
-    // 取得果樹關聯的最新 YouTube 影片網址（若無則回傳空字串）
-    function getTreeLatestVideoUrl(tree) {
-      if (!tree || !Array.isArray(tree.logs)) return '';
-      for (const log of tree.logs) {
-        const yt = normalizeYoutubeUrl(log.photo);
-        if (yt) return yt;
+    function parseVideoLogUrl(photoUrl) {
+      if (typeof photoUrl !== 'string' || !photoUrl.startsWith(YT_PREFIX)) return null;
+      const body = photoUrl.slice(YT_PREFIX.length);
+      const splitIdx = body.indexOf('::');
+      if (splitIdx === -1) {
+        return { videoUrl: body.trim(), note: '' };
       }
-      return '';
+      return {
+        videoUrl: body.slice(0, splitIdx).trim(),
+        note: body.slice(splitIdx + 2).trim()
+      };
+    }
+
+    function getTreeLatestVideo(tree) {
+      if (!tree || !Array.isArray(tree.logs)) return null;
+      for (const log of tree.logs) {
+        const parsed = parseVideoLogUrl(log.photo);
+        if (parsed && parsed.videoUrl) {
+          return {
+            videoUrl: parsed.videoUrl,
+            note: parsed.note || log.text || '觀看田間紀錄影片',
+            date: log.date
+          };
+        }
+      }
+      return null;
     }
 
     let isStaffUnlocked = sessionStorage.getItem('kx_staff_unlocked') === '1';
@@ -930,10 +941,12 @@
 
         const displayName = isApproved && tree.customName ? `${tree.customName}（${tree.id}）` : tree.id;
         const fee = getTreeFee(tree);
-        const latestLog = tree.logs[0];
         const fallbackImg = getDefaultTreePhotoPath(tree.species);
-        const coverImg = normalizeYoutubeUrl(latestLog.photo) ? fallbackImg : latestLog.photo;
-        const videoUrl = getTreeLatestVideoUrl(tree);
+
+        // 封面圖與常規日誌框框優先顯示照片日誌；若該樹只有影片紀錄則用預設果樹圖
+        const photoLog = tree.logs.find(l => !parseVideoLogUrl(l.photo)) || tree.logs[0];
+        const coverPhotoUrl = parseVideoLogUrl(photoLog.photo) ? fallbackImg : photoLog.photo;
+        const latestVideo = getTreeLatestVideo(tree);
 
         let badgeHtml = '<span class="absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">開放認養</span>';
         let actionBtnHtml = `<button type="button" onclick="openAdoptModal('${tree.id}')" class="py-1.5 px-1 bg-earth-dark hover:bg-earth-mid text-white rounded text-xs font-bold transition cursor-pointer">申請認養</button>`;
@@ -950,9 +963,8 @@
           ? (tree.fruitPref ? `其他（${tree.fruitPref}）` : '其他果樹')
           : tree.species;
 
-        // 常規框框下方的「影片」框框（點下去直接連至 YouTube 影片）
-        const videoBoxHtml = videoUrl
-          ? `<a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-1.5 px-2 rounded border border-earth-mid bg-white hover:bg-earth-light text-earth-dark text-xs font-bold no-underline transition">影片</a>`
+        const videoButtonHtml = latestVideo
+          ? `<a href="${latestVideo.videoUrl}" target="_blank" rel="noopener noreferrer" class="mt-1.5 block w-full text-center py-1.5 px-2 rounded border border-earth-dark bg-white hover:bg-earth-dark hover:text-white text-earth-dark font-bold text-xs transition no-underline">影片</a>`
           : '';
 
         const card = document.createElement('div');
@@ -960,14 +972,17 @@
         card.innerHTML = `
           <div>
             <div class="relative aspect-[16/10] w-full bg-warm-cream overflow-hidden cursor-pointer" onclick="openHistoryModal('${tree.id}')">
-              <img src="${coverImg}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover object-center hover:scale-105 transition duration-300" />
+              <img src="${coverPhotoUrl}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-full h-full object-cover object-center hover:scale-105 transition duration-300" />
               ${badgeHtml}
               <span class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded">共 ${tree.logs.length} 筆紀錄</span>
             </div>
             <div class="p-3.5">
               <div class="text-[11px] text-earth-mid">${speciesLabel} ・ 專屬認養</div>
               <h4 class="font-bold text-base text-earth-dark">${displayName}</h4>
-              <p class="text-xs text-stone-600 mt-2 line-clamp-2 bg-warm-cream p-2 rounded border">「${latestLog.text}」</p>
+              <div class="mt-2 bg-warm-cream p-2 rounded border">
+                <p class="text-xs text-stone-600 line-clamp-2 m-0">「${photoLog.text}」</p>
+              </div>
+              ${videoButtonHtml}
             </div>
           </div>
           <div class="p-3.5 pt-0 space-y-2">
@@ -979,7 +994,6 @@
               <button type="button" onclick="openHistoryModal('${tree.id}')" class="py-1.5 px-1 border border-earth text-earth-dark rounded text-xs font-bold hover:bg-earth-light transition cursor-pointer">生長日誌 (${tree.logs.length})</button>
               ${actionBtnHtml}
             </div>
-            ${videoBoxHtml}
           </div>
         `;
         grid.appendChild(card);
@@ -1039,8 +1053,13 @@
     async function submitDirectAdoption() {
       if (!selectedTreeForAdopt) return;
 
-      if (document.getElementById('modal-hp-trap').value !== '') return;
-      if (Date.now() - adoptModalOpenedAt < 1500) return alert('操作過快，請稍候再試。');
+      if (document.getElementById('modal-hp-trap').value !== '') {
+        return;
+      }
+
+      if (Date.now() - adoptModalOpenedAt < 1500) {
+        return alert('操作過快，請稍候再試。');
+      }
 
       const lastSubmitTs = Number(localStorage.getItem('kx_last_adopt_ts') || '0');
       const waitSec = Math.ceil((30000 - (Date.now() - lastSubmitTs)) / 1000);
@@ -1060,8 +1079,12 @@
       const lineId = document.getElementById('modal-line-id').value.trim();
       const email = document.getElementById('modal-email').value.trim();
 
-      if (!name || name.length < 2) return alert('請填寫正確的認養人姓名！');
-      if (!/^09\d{8}$/.test(phone)) return alert('請填寫有效的台灣手機號碼（09 開頭共 10 碼），方便園主審核聯繫！');
+      if (!name || name.length < 2) {
+        return alert('請填寫正確的認養人姓名！');
+      }
+      if (!/^09\d{8}$/.test(phone)) {
+        return alert('請填寫有效的台灣手機號碼（09 開頭共 10 碼），方便園主審核聯繫！');
+      }
 
       const btn = document.getElementById('submit-adopt-btn');
       btn.disabled = true;
@@ -1137,20 +1160,21 @@
           ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[11px]">✅ 已核准認養</span>'
           : '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 font-bold text-[11px]">⏳ 園主審核中</span>';
         const fallbackImg = getDefaultTreePhotoPath(t.species);
-        const thumbSrc = normalizeYoutubeUrl(t.logs[0].photo) ? fallbackImg : t.logs[0].photo;
+        const photoLog = t.logs.find(l => !parseVideoLogUrl(l.photo)) || t.logs[0];
+        const thumbUrl = parseVideoLogUrl(photoLog.photo) ? fallbackImg : photoLog.photo;
         const pureName = extractOwnerPureName(t.owner);
 
         return `
           <div class="p-3 rounded-xl border border-earth bg-warm-cream flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${thumbSrc}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-stone-200" />
+              <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-stone-200" />
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <b class="text-sm text-earth-dark">${t.id}</b>
                   ${statusBadge}
                 </div>
                 <div class="text-stone-700 mt-0.5">認養人：<b>${pureName}</b> ・ 專屬樹名：<b>${t.customName || '未設定'}</b></div>
-                <div class="text-[11px] text-earth-mid mt-0.5">最新紀錄（${t.logs[0].date}）：${t.logs[0].text}</div>
+                <div class="text-[11px] text-earth-mid mt-0.5">最新紀錄（${photoLog.date}）：${photoLog.text}</div>
               </div>
             </div>
             <button type="button" onclick="closeLookupModal(); openHistoryModal('${t.id}');" class="px-3 py-1.5 rounded-lg bg-earth-dark hover:bg-earth-mid text-white font-bold shrink-0">查看日誌</button>
@@ -1178,10 +1202,10 @@
       const logs = activeHistoryTree.logs;
       const currentLog = logs[activeLogIndex];
       const fallbackImg = getDefaultTreePhotoPath(activeHistoryTree.species);
-      const ytUrl = normalizeYoutubeUrl(currentLog.photo);
+      const videoInfo = parseVideoLogUrl(currentLog.photo);
       const mainImg = document.getElementById('hist-main-photo');
       mainImg.onerror = function() { this.onerror = null; this.src = fallbackImg; };
-      mainImg.src = ytUrl ? fallbackImg : currentLog.photo;
+      mainImg.src = videoInfo ? fallbackImg : currentLog.photo;
 
       document.getElementById('hist-photo-counter').textContent = `${activeLogIndex + 1} / ${logs.length}`;
       document.getElementById('hist-photo-date').textContent = currentLog.date;
@@ -1189,9 +1213,9 @@
       const timelineEl = document.getElementById('hist-timeline');
       timelineEl.innerHTML = logs.map((log, idx) => {
         const isSelected = idx === activeLogIndex;
-        const logYtUrl = normalizeYoutubeUrl(log.photo);
-        const linkTag = logYtUrl
-          ? `<a href="${logYtUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-block mt-1.5 px-2.5 py-0.5 rounded bg-earth-dark text-white text-[11px] font-bold no-underline">影片</a>`
+        const vInfo = parseVideoLogUrl(log.photo);
+        const linkBtn = vInfo && vInfo.videoUrl
+          ? `<a href="${vInfo.videoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mt-2 inline-block px-3 py-1 rounded border border-earth-dark bg-white hover:bg-earth-dark hover:text-white text-earth-dark font-bold text-[11px] transition no-underline">影片</a>`
           : '';
         return `
           <div id="log-item-${idx}" onclick="selectHistoryLog(${idx})"
@@ -1200,10 +1224,10 @@
             }">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-bold text-xs ${isSelected ? 'text-amber-950' : 'text-earth-mid'}">${isSelected ? '▶ ' : ''}${log.date}</span>
-              ${log.isCustom ? '<span class="text-[10px] font-bold bg-amber-500 text-stone-950 px-1.5 py-0.5 rounded">客製</span>' : '<span class="text-[10px] bg-earth-light text-earth-dark px-1.5 py-0.5 rounded">常規</span>'}
+              <span class="text-[10px] ${vInfo ? 'font-bold bg-earth-dark text-white' : (log.isCustom ? 'font-bold bg-amber-500 text-stone-950' : 'bg-earth-light text-earth-dark')} px-1.5 py-0.5 rounded">${vInfo ? '影片' : (log.isCustom ? '客製' : '常規')}</span>
             </div>
-            <p class="text-xs leading-relaxed ${isSelected ? 'text-stone-950 font-bold' : 'text-stone-700'}">${log.text}</p>
-            ${linkTag}
+            <p class="text-xs leading-relaxed m-0 ${isSelected ? 'text-stone-950 font-bold' : 'text-stone-700'}">${log.text}</p>
+            ${linkBtn}
           </div>
         `;
       }).join('');
@@ -1287,4 +1311,455 @@
       const img = document.getElementById('mobile-photo-preview');
       img.src = currentMobilePhotoUrl;
       img.classList.remove('hidden');
-      document.getElementById('mobile
+      document.getElementById('mobile-photo-placeholder').classList.add('hidden');
+      document.getElementById('mobile-photo-info').textContent = `已帶入預設圖片（${currentMobilePhotoUrl}）`;
+    }
+
+    async function submitFieldLog() {
+      const id = document.getElementById('mobile-tree-select').value;
+      const text = document.getElementById('mobile-log-text').value.trim();
+      const isCustom = document.getElementById('mobile-is-custom').checked;
+      if (!id) return alert('請先選擇果樹編號');
+      if ((!currentMobilePhotoBlob && !currentMobilePhotoUrl) || !text) {
+        return alert('請拍照或選擇照片，並輸入紀錄文字');
+      }
+
+      const btn = document.getElementById('submit-log-btn');
+      btn.disabled = true;
+
+      try {
+        btn.textContent = '正在上傳至 Cloudinary 圖床...';
+        const photoSource = currentMobilePhotoBlob || currentMobilePhotoUrl;
+        const cloudUrl = await uploadToCloudinary(photoSource, id);
+
+        btn.textContent = '正在寫入 Supabase 資料庫...';
+        const finalText = isCustom && !text.includes('(客製)') ? `${text}(客製)` : text;
+        await sbInsert('tree_logs', {
+          tree_id: id,
+          log_date: new Date().toISOString().split('T')[0],
+          photo_url: cloudUrl,
+          log_text: finalText,
+          is_custom: isCustom
+        });
+
+        currentMobilePhotoBlob = null;
+        currentMobilePhotoUrl = '';
+        document.getElementById('mobile-photo-preview').src = '';
+        document.getElementById('mobile-photo-preview').classList.add('hidden');
+        document.getElementById('mobile-photo-placeholder').classList.remove('hidden');
+        document.getElementById('mobile-photo-info').textContent = '尚未選擇照片';
+        document.getElementById('mobile-log-text').value = '';
+        document.getElementById('mobile-is-custom').checked = false;
+
+        await loadFromSupabase();
+        alert('上傳成功！照片已存進 Cloudinary，日誌已同步存入 Supabase。');
+      } catch (err) {
+        alert('上傳失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '確認上傳紀錄（存至 Cloudinary + Supabase）';
+      }
+    }
+
+    function filterAdminTrees(filterKey) {
+      currentAdminFilter = filterKey;
+      ['ALL', 'PENDING', ...SPECIES_LIST].forEach(s => {
+        const el = document.getElementById('admin-filter-' + s);
+        if (!el) return;
+        if (s === filterKey) {
+          el.className = 'px-3 py-1 rounded-full bg-earth-dark text-white font-medium transition';
+        } else if (s === 'PENDING') {
+          el.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 font-bold transition';
+        } else {
+          el.className = 'px-3 py-1 rounded-full bg-warm-cream text-earth-dark border border-earth hover:bg-earth-light transition';
+        }
+      });
+      renderAdminDashboard();
+    }
+
+    function renderVideoChecklist() {
+      const checklistEl = document.getElementById('yt-tree-checklist');
+      if (!checklistEl) return;
+      const checkedIds = new Set(
+        Array.from(checklistEl.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+      );
+
+      checklistEl.innerHTML = trees.map(t => {
+        const isChecked = checkedIds.has(t.id) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-1.5 p-1.5 rounded-lg bg-white border border-earth/70 hover:bg-earth-light/50 cursor-pointer truncate">
+            <input type="checkbox" value="${t.id}" data-species="${t.species}" onchange="updateVideoSelectedCount()" ${isChecked} class="rounded text-earth-dark shrink-0" />
+            <span class="truncate font-medium text-earth-dark">${t.id}</span>
+          </label>
+        `;
+      }).join('');
+      updateVideoSelectedCount();
+    }
+
+    function updateVideoSelectedCount() {
+      const countEl = document.getElementById('yt-selected-count');
+      const checklistEl = document.getElementById('yt-tree-checklist');
+      if (!countEl || !checklistEl) return;
+      countEl.textContent = checklistEl.querySelectorAll('input[type="checkbox"]:checked').length;
+    }
+
+    function selectBatchTrees(mode) {
+      const checklistEl = document.getElementById('yt-tree-checklist');
+      if (!checklistEl) return;
+      checklistEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        if (mode === 'ALL') cb.checked = true;
+        else if (mode === 'NONE') cb.checked = false;
+        else if (mode === 'LEMON') {
+          const sp = cb.getAttribute('data-species') || '';
+          cb.checked = sp.includes('檸檬');
+        }
+      });
+      updateVideoSelectedCount();
+    }
+
+    async function addAndLinkYoutubeVideo() {
+      const urlInput = document.getElementById('yt-video-url');
+      const noteInput = document.getElementById('yt-video-note');
+      const checklistEl = document.getElementById('yt-tree-checklist');
+
+      const rawUrl = urlInput.value.trim();
+      const note = noteInput.value.trim();
+      const selectedIds = Array.from(checklistEl.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+
+      if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+        return alert('請輸入完整的 YouTube 影片網址（以 http:// 或 https:// 開頭）！');
+      }
+      if (selectedIds.length === 0) {
+        return alert('請至少點選一棵要關聯的果樹！');
+      }
+
+      const btn = document.getElementById('yt-batch-submit-btn');
+      btn.disabled = true;
+      btn.textContent = '更新中...';
+
+      try {
+        const encodedUrl = encodeVideoLogUrl(rawUrl, note);
+        const logText = note || '田間紀錄影片';
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        for (const treeId of selectedIds) {
+          await sbInsert('tree_logs', {
+            tree_id: treeId,
+            log_date: todayStr,
+            photo_url: encodedUrl,
+            log_text: logText,
+            is_custom: false
+          });
+        }
+
+        urlInput.value = '';
+        noteInput.value = '';
+        selectBatchTrees('NONE');
+        await loadFromSupabase();
+        alert(`已新增影片並更新至 ${selectedIds.length} 棵果樹（${selectedIds.join('、')}），前台日誌框下方已出現「影片」按鈕！`);
+      } catch (err) {
+        alert('更新失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '新增影片並更新至勾選果樹';
+      }
+    }
+
+    function renderAdminDashboard() {
+      const approvedTrees = trees.filter(t => getTreeState(t) === 'approved');
+      const pendingTrees = trees.filter(t => getTreeState(t) === 'pending');
+      const availableTrees = trees.filter(t => getTreeState(t) === 'available');
+
+      document.getElementById('stat-total').textContent = trees.length;
+      document.getElementById('stat-adopted').textContent = approvedTrees.length;
+      document.getElementById('stat-pending').textContent = pendingTrees.length;
+      document.getElementById('stat-available').textContent = availableTrees.length;
+
+      document.getElementById('count-ALL').textContent = trees.length;
+      document.getElementById('count-PENDING').textContent = pendingTrees.length;
+      SPECIES_LIST.forEach(s => {
+        const countEl = document.getElementById('count-' + s);
+        if (countEl) countEl.textContent = trees.filter(t => t.species === s).length;
+      });
+
+      let filteredAdminTrees = trees;
+      if (currentAdminFilter === 'PENDING') {
+        filteredAdminTrees = pendingTrees;
+      } else if (currentAdminFilter !== 'ALL') {
+        filteredAdminTrees = trees.filter(t => t.species === currentAdminFilter);
+      }
+
+      document.getElementById('admin-tree-tbody').innerHTML = filteredAdminTrees.map(t => {
+        const fee = getTreeFee(t);
+        const state = getTreeState(t);
+        const treeLabel = t.species === '其他' && t.fruitPref
+          ? `${t.customName || '-'} <span class="text-earth-mid">[${t.fruitPref}]</span>`
+          : (t.customName || '-');
+
+        let statusHtml = '<span class="text-stone-500">未認養</span>';
+        let actionHtml = `<button type="button" onclick="assignVip('${t.id}')" class="text-amber-700 hover:underline font-medium">設內測</button>`;
+
+        if (state === 'pending') {
+          statusHtml = `<span class="inline-block bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded mr-1">待審核</span><b>${t.owner}</b>`;
+          actionHtml = `
+            <button type="button" onclick="approveAdoption('${t.id}')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold">✅ 同意</button>
+            <button type="button" onclick="rejectAdoption('${t.id}')" class="px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white font-bold">❌ 駁回</button>
+          `;
+        } else if (state === 'approved') {
+          statusHtml = `<span class="inline-block bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded mr-1">已認養</span>${t.owner}`;
+          actionHtml = `<button type="button" onclick="releaseTree('${t.id}')" class="text-amber-700 hover:underline font-medium">解除</button>`;
+        }
+
+        return `
+          <tr class="border-b ${state === 'pending' ? 'bg-amber-50/70' : 'hover:bg-warm-cream/60'}">
+            <td class="p-3 font-bold text-earth-dark">${t.id}</td>
+            <td class="p-3">${treeLabel}</td>
+            <td class="p-3">
+              <button type="button" onclick="editTreeFee('${t.id}')" class="font-bold text-earth-dark underline hover:text-amber-700" title="點擊修改此樹年費">NT$${fee}</button>
+            </td>
+            <td class="p-3">${statusHtml}</td>
+            <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="openManageLogsModal('${t.id}')" class="text-earth-dark hover:underline font-medium">日誌(${t.logs.length})</button>
+              ${actionHtml}
+              <button type="button" onclick="deleteTreeWithPassword('${t.id}')" class="px-2 py-0.5 rounded bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold transition">刪除</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderVideoChecklist();
+    }
+
+    async function deleteTreeWithPassword(treeId) {
+      const inputCode = prompt(`刪除果樹「${treeId}」會一併移除其生長日誌資料，請輸入管理密碼：`);
+      if (inputCode === null) return;
+      if (inputCode !== ADMIN_PASSCODE) {
+        return alert('密碼錯誤，已取消刪除。');
+      }
+      if (!confirm(`密碼正確！確定要永久刪除果樹「${treeId}」與其日誌紀錄嗎？`)) return;
+
+      try {
+        await sbDelete('tree_logs', `tree_id=eq.${encodeURIComponent(treeId)}`);
+        await sbDelete('trees', `id=eq.${encodeURIComponent(treeId)}`);
+        await loadFromSupabase();
+        alert(`已刪除果樹「${treeId}」。`);
+      } catch (err) {
+        alert('刪除失敗：' + err.message);
+      }
+    }
+
+    function openAddTreeFlow() {
+      const species = document.getElementById('admin-new-species').value;
+      if (species === '其他') {
+        document.getElementById('other-tree-kind-input').value = '';
+        document.getElementById('other-tree-error').classList.add('hidden');
+        document.getElementById('other-tree-modal').classList.remove('hidden');
+        document.getElementById('other-tree-kind-input').focus();
+        return;
+      }
+      const sameSpeciesTrees = trees.filter(t => t.species === species);
+      const nextNum = sameSpeciesTrees.length + 1;
+      const autoId = `${species}${nextNum < 10 ? `0${nextNum}` : nextNum}`;
+      createTreeRecord(species, autoId, '');
+    }
+
+    function closeOtherTreeModal() {
+      document.getElementById('other-tree-modal').classList.add('hidden');
+    }
+
+    async function confirmAddOtherTree() {
+      const kindInput = document.getElementById('other-tree-kind-input');
+      const errorEl = document.getElementById('other-tree-error');
+      const customId = kindInput.value.trim();
+
+      if (!customId) {
+        errorEl.classList.remove('hidden');
+        kindInput.focus();
+        return;
+      }
+      if (trees.some(t => t.id === customId)) {
+        errorEl.textContent = `編號「${customId}」已經存在，請輸入其他編號！`;
+        errorEl.classList.remove('hidden');
+        kindInput.focus();
+        return;
+      }
+      errorEl.textContent = '請先輸入果樹編號名稱（例如：酪梨01）！';
+      errorEl.classList.add('hidden');
+      closeOtherTreeModal();
+
+      const kindPrefix = customId.replace(/\d+$/, '');
+      await createTreeRecord('其他', customId, kindPrefix);
+    }
+
+    async function createTreeRecord(species, treeId, otherKindLabel) {
+      const photoPath = getDefaultTreePhotoPath(species);
+      const fileName = photoPath.replace('./', '');
+
+      try {
+        await sbInsert('trees', {
+          id: treeId,
+          species,
+          custom_name: '',
+          age_year: 1,
+          annual_fee: 1800,
+          owner: '',
+          adopt_status: '',
+          is_test_vip: false,
+          fruit_pref: species === '其他' ? otherKindLabel : ''
+        });
+
+        const logText = species === '其他'
+          ? `新定植建檔完成（編號：${treeId}，圖片：${fileName}）。`
+          : `新定植建檔完成（圖片：${fileName}）。`;
+
+        await sbInsert('tree_logs', {
+          tree_id: treeId,
+          log_date: new Date().toISOString().split('T')[0],
+          photo_url: photoPath,
+          log_text: logText,
+          is_custom: false
+        });
+
+        await loadFromSupabase();
+        if (currentAdminFilter !== 'ALL' && currentAdminFilter !== species) {
+          filterAdminTrees(species);
+        }
+      } catch (err) {
+        alert('新增失敗：' + err.message);
+      }
+    }
+
+    async function approveAdoption(treeId) {
+      const tree = trees.find(t => t.id === treeId);
+      if (!tree) return;
+      if (!confirm(`確定同意「${tree.owner}」認養 ${treeId}（樹名：${tree.customName || '無'}）嗎？`)) return;
+      try {
+        await sbUpdate('trees', `id=eq.${encodeURIComponent(treeId)}`, { adopt_status: 'approved' });
+        await loadFromSupabase();
+        alert(`已核准 ${treeId} 的認養申請！`);
+      } catch (err) {
+        alert('核准失敗：' + err.message);
+      }
+    }
+
+    async function rejectAdoption(treeId) {
+      const tree = trees.find(t => t.id === treeId);
+      if (!tree) return;
+      if (!confirm(`確定駁回「${tree.owner}」對 ${treeId} 的申請，並重新開放認養嗎？`)) return;
+      try {
+        await sbUpdate('trees', `id=eq.${encodeURIComponent(treeId)}`, {
+          owner: '', custom_name: '', fruit_pref: '', adopt_status: '', is_test_vip: false
+        });
+        await loadFromSupabase();
+      } catch (err) {
+        alert('駁回失敗：' + err.message);
+      }
+    }
+
+    async function editTreeFee(treeId) {
+      const tree = trees.find(t => t.id === treeId);
+      if (!tree) return;
+      const currentFee = getTreeFee(tree);
+      const input = prompt(`請輸入 ${treeId} 的年費（新台幣元）：`, String(currentFee === 0 ? 1800 : currentFee));
+      if (input === null) return;
+      const num = parseInt(input.trim(), 10);
+      if (Number.isNaN(num) || num < 0) return alert('請輸入有效的數字金額');
+
+      try {
+        await sbUpdate('trees', `id=eq.${encodeURIComponent(treeId)}`, { annual_fee: num });
+        await loadFromSupabase();
+      } catch (err) {
+        alert('更新年費失敗：' + err.message);
+      }
+    }
+
+    async function setAllFeesTo1800() {
+      if (!confirm('確定要將所有非內測果樹年費都設為 NT$ 1,800 嗎？')) return;
+      try {
+        for (const t of trees) {
+          if (!t.isTestVip) {
+            await sbUpdate('trees', `id=eq.${encodeURIComponent(t.id)}`, { annual_fee: 1800 });
+          }
+        }
+        await loadFromSupabase();
+        alert('已將年費統一更新為 NT$ 1,800！');
+      } catch (err) {
+        alert('批次更新失敗：' + err.message);
+      }
+    }
+
+    function openManageLogsModal(treeId) {
+      managingTreeId = treeId;
+      const tree = trees.find(t => t.id === treeId);
+      if (!tree) return;
+      document.getElementById('manage-logs-title').textContent = `${tree.id} 日誌管理（共 ${tree.logs.length} 筆）`;
+      renderManageLogsList();
+      document.getElementById('manage-logs-modal').classList.remove('hidden');
+    }
+
+    function renderManageLogsList() {
+      const tree = trees.find(t => t.id === managingTreeId);
+      const container = document.getElementById('manage-logs-list');
+      if (!tree || !container) return;
+      const fallbackImg = getDefaultTreePhotoPath(tree.species);
+
+      container.innerHTML = tree.logs.map(log => {
+        const vInfo = parseVideoLogUrl(log.photo);
+        const thumbUrl = vInfo ? fallbackImg : log.photo;
+        return `
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border bg-warm-cream">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-stone-200" />
+              <div class="min-w-0">
+                <div class="font-bold text-earth-dark">${log.date} ${vInfo ? '<span class="text-earth-dark">[影片]</span>' : (log.isCustom ? '<span class="text-amber-700">[客製]</span>' : '')}</div>
+                <p class="text-stone-700 truncate m-0">${vInfo ? `${log.text} (${vInfo.videoUrl})` : log.text}</p>
+              </div>
+            </div>
+            ${log.id ? `<button type="button" onclick="deleteTreeLog(${log.id})" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold shrink-0">刪除</button>` : '<span class="text-stone-400 shrink-0">預設</span>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteTreeLog(logId) {
+      if (!confirm('確定要刪除這筆日誌或影片紀錄嗎？')) return;
+      try {
+        await sbDelete('tree_logs', `id=eq.${logId}`);
+        await loadFromSupabase();
+        renderManageLogsList();
+        const tree = trees.find(t => t.id === managingTreeId);
+        if (tree) {
+          document.getElementById('manage-logs-title').textContent = `${tree.id} 日誌管理（共 ${tree.logs.length} 筆）`;
+        }
+      } catch (err) {
+        alert('刪除失敗：' + err.message);
+      }
+    }
+
+    function closeManageLogsModal() {
+      document.getElementById('manage-logs-modal').classList.add('hidden');
+      managingTreeId = null;
+    }
+
+    async function assignVip(id) {
+      const name = prompt('輸入親友內測名稱：', '陳大哥');
+      if (!name) return;
+      await sbUpdate('trees', `id=eq.${encodeURIComponent(id)}`, {
+        owner: name, custom_name: '內測專屬樹', adopt_status: 'approved', is_test_vip: true
+      });
+      await loadFromSupabase();
+    }
+
+    async function releaseTree(id) {
+      if (!confirm(`確定解除 ${id} 的認養狀態，並重新開放認養嗎？`)) return;
+      await sbUpdate('trees', `id=eq.${encodeURIComponent(id)}`, {
+        owner: '', custom_name: '', adopt_status: '', is_test_vip: false, fruit_pref: ''
+      });
+      await loadFromSupabase();
+    }
+
+    checkStaffAccess();
+    loadFromSupabase();
+  </script>
+</body>
+</html>
