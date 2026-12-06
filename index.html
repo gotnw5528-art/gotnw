@@ -224,7 +224,7 @@
           <ul class="space-y-2 text-sm text-stone-700 leading-relaxed pl-0 list-none">
             <li>• <strong>專屬樹名：</strong>審核通過後正式啟用專屬樹名，到期放棄則回歸原編號。</li>
             <li>• <strong>友善耕作：</strong>施用稻殼炭與發酵鴨糞等友善資材，具燒根風險（如未發酵生糞）園主保有否決權。</li>
-            <li>• <strong>田間影片：</strong>關聯至最新日誌的 YouTube 影片會顯示「影片」按鈕，點擊即可前往觀看。</li>
+            <li>• <strong>田間影片：</strong>關聯至最新日誌的 YouTube 影片會顯示於日誌右下角「影片」按鈕，點擊即可觀看。</li>
           </ul>
         </div>
 
@@ -247,7 +247,7 @@
           <div>
             <div class="font-en text-2xl text-earth-mid font-bold">Orchard Directory &amp; Field Logs</div>
             <h3 class="text-2xl md:text-3xl font-bold text-earth-dark mb-1">園區果樹即時名錄</h3>
-            <p class="text-sm text-earth-mid">點擊「生長日誌」可檢視大圖與歷次照片切換對照；日誌框下方有「影片」鈕可直接連至 YouTube</p>
+            <p class="text-sm text-earth-mid">點擊「生長日誌」可檢視大圖與歷次照片切換對照；日誌右下角有「影片」鈕可直接連至 YouTube</p>
           </div>
           <div class="flex flex-wrap gap-2 text-sm" id="species-filters">
             <button type="button" onclick="filterTrees('ALL')" id="filter-ALL" class="filter-btn px-3.5 py-1.5 rounded-full bg-earth-dark text-white font-medium transition cursor-pointer">全部果樹</button>
@@ -406,17 +406,21 @@
         </div>
       </div>
 
-      <!-- 右側 1 欄：關聯影片至勾選果樹最新紀錄 -->
+      <!-- 右側 1 欄：關聯影片至勾選果樹最新紀錄（不新增日誌） -->
       <div class="bg-white rounded-2xl border border-earth shadow-sm flex flex-col overflow-hidden">
         <div class="p-4 bg-earth-dark text-white flex items-center justify-between">
           <div>
             <div class="font-en text-lg leading-none text-amber-300">Link Video to Latest Log</div>
             <span class="font-bold text-sm">關聯影片至最新紀錄</span>
           </div>
-          <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">不新增紀錄</span>
+          <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">直接附加至今日日誌</span>
         </div>
 
         <div class="p-4 space-y-3 text-xs flex-1">
+          <p class="text-[11px] text-stone-600 bg-warm-cream p-2 rounded-lg border border-earth/70 leading-relaxed m-0">
+            先用手機端拍照建立今日日誌，剪片上傳 YouTube 後在此貼上網址並勾選果樹，會直接把「影片」按鈕加在最新一筆日誌右下角（<b>不會新增一筆空日誌</b>）。
+          </p>
+
           <div>
             <label class="block font-bold text-earth-dark mb-1">1. 輸入 YouTube 影片網址（必填）</label>
             <input type="text" id="yt-video-url" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." class="w-full px-3 py-2 rounded-lg border border-earth bg-warm-cream text-xs" />
@@ -431,7 +435,7 @@
                 <button type="button" onclick="selectBatchTrees('NONE')" class="px-2 py-0.5 rounded bg-stone-100 text-stone-600 hover:bg-stone-200 transition">清除</button>
               </div>
             </div>
-            <div id="yt-tree-checklist" class="max-h-56 overflow-y-auto p-2 rounded-xl border border-earth bg-warm-cream grid grid-cols-2 gap-1.5"></div>
+            <div id="yt-tree-checklist" class="max-h-52 overflow-y-auto p-2 rounded-xl border border-earth bg-warm-cream grid grid-cols-2 gap-1.5"></div>
           </div>
 
           <button type="button" id="yt-batch-submit-btn" onclick="linkVideoToLatestLogs()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shadow transition">
@@ -555,7 +559,7 @@
     </div>
   </div>
 
-  <!-- 彈窗 3：後台日誌管理（刪除誤傳照片） -->
+  <!-- 彈窗 3：後台日誌管理（解除影片 / 刪除誤傳照片） -->
   <div id="manage-logs-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 bg-earth-dark text-white flex justify-between items-center">
@@ -933,7 +937,7 @@
           : tree.species;
 
         const cardVideoBtnHtml = videoUrl
-          ? `<a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block px-3 py-1 rounded border border-stone-800 bg-white hover:bg-stone-800 hover:text-white text-stone-900 font-bold text-xs transition no-underline">影片</a>`
+          ? `<div class="mt-1.5 flex justify-end"><a href="${videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-0.5 rounded border border-stone-800 bg-white hover:bg-stone-800 hover:text-white text-stone-900 font-bold text-[11px] transition no-underline">影片</a></div>`
           : '';
 
         const card = document.createElement('div');
@@ -1183,7 +1187,7 @@
         const isSelected = idx === activeLogIndex;
         const { cleanText, videoUrl } = parseLogTextAndVideo(log.text);
         const videoBtnHtml = videoUrl
-          ? `<a href="${videoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="mt-2 inline-block px-3 py-1 rounded border border-stone-800 bg-white hover:bg-stone-800 hover:text-white text-stone-900 font-bold text-xs transition no-underline">影片</a>`
+          ? `<div class="mt-2 flex justify-end"><a href="${videoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block px-3 py-1 rounded border border-stone-800 bg-white hover:bg-stone-800 hover:text-white text-stone-900 font-bold text-xs transition no-underline">影片</a></div>`
           : '';
         return `
           <div id="log-item-${idx}" onclick="selectHistoryLog(${idx})"
@@ -1415,7 +1419,7 @@
         urlInput.value = '';
         selectBatchTrees('NONE');
         await loadFromSupabase();
-        alert(`已將影片關聯至 ${selectedIds.length} 棵果樹的最新紀錄（${selectedIds.join('、')}）！`);
+        alert(`已將影片直接附加到 ${selectedIds.length} 棵果樹的最新日誌右下角（${selectedIds.join('、')}），沒有額外新增日誌！`);
       } catch (err) {
         alert('關聯失敗：' + err.message);
       } finally {
@@ -1664,6 +1668,13 @@
 
       container.innerHTML = tree.logs.map(log => {
         const { cleanText, videoUrl } = parseLogTextAndVideo(log.text);
+        const unlinkVideoBtn = (log.id && videoUrl)
+          ? `<button type="button" onclick="unlinkLogVideo(${log.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-500 text-amber-950 hover:text-stone-950 border border-amber-300 font-bold shrink-0 transition">解除影片</button>`
+          : '';
+        const deleteBtn = log.id
+          ? `<button type="button" onclick="deleteTreeLog(${log.id})" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold shrink-0 transition">刪除</button>`
+          : '<span class="text-stone-400 shrink-0">預設</span>';
+
         return `
           <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border bg-warm-cream">
             <div class="flex items-center gap-3 min-w-0">
@@ -1673,10 +1684,29 @@
                 <p class="text-stone-700 truncate m-0">${cleanText}</p>
               </div>
             </div>
-            ${log.id ? `<button type="button" onclick="deleteTreeLog(${log.id})" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold shrink-0">刪除</button>` : '<span class="text-stone-400 shrink-0">預設</span>'}
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${unlinkVideoBtn}
+              ${deleteBtn}
+            </div>
           </div>
         `;
       }).join('');
+    }
+
+    async function unlinkLogVideo(logId) {
+      if (!confirm('確定要解除這筆日誌的影片連結嗎？（照片與日誌文字會保留）')) return;
+      try {
+        const tree = trees.find(t => t.id === managingTreeId);
+        const targetLog = tree && tree.logs.find(l => l.id === logId);
+        if (!targetLog) return;
+        const { cleanText } = parseLogTextAndVideo(targetLog.text);
+        await sbUpdate('tree_logs', `id=eq.${logId}`, { log_text: cleanText });
+        await loadFromSupabase();
+        renderManageLogsList();
+        alert('已解除該筆日誌的影片連結！');
+      } catch (err) {
+        alert('解除影片失敗：' + err.message);
+      }
     }
 
     async function deleteTreeLog(logId) {
